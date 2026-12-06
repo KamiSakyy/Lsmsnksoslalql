@@ -1,0 +1,126 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------
+// Nothing secret lives in Git. Every build runs tools/pack.py (task vaultPack),
+// which writes a fresh random key into:
+//   build/generated/vault/assets/site.c        the encrypted site (looks like C)
+//   build/generated/vault/cpp/vault_pepper.h   libvaultcore.so pepper
+//   build/generated/vault/cpp/shares/*.cpp     one XOR key share per .so
+// ---------------------------------------------------------------------------
+def vaultGen = layout.buildDirectory.dir("generated/vault").get().asFile
+def vaultAppName = (project.findProperty("vaultAppName") ?: "HTML Vault").toString()
+def vaultShares = (project.findProperty("vaultShares") ?: "32").toString()
+def vaultSite = (project.findProperty("vaultSite") ?: "${rootDir}/site/index.html").toString()
+
+file("${vaultGen}/assets").mkdirs()
+
+def vaultPack = tasks.register("vaultPack", Exec) {
+    group = "vault"
+    description = "Encrypts the site into assets/site.c and generates the key share libraries"
+    commandLine "python3", "${rootDir}/tools/pack.py",
+            "--site", vaultSite,
+            "--out", vaultGen.absolutePath,
+            "--shares", vaultShares,
+            "--app-name", vaultAppName
+    // a fresh random key on every build, even when inputs did not change
+    outputs.upToDateWhen { false }
+}
+
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.htmlvault.site'
+    compileSdk 36
+    ndkVersion '27.2.12479018'
+
+    defaultConfig {
+        applicationId 'com.htmlvault.site'
+        minSdk 24
+        targetSdk 36
+        versionCode((project.findProperty("vaultVersionCode") ?: "1").toString().toInteger())
+        versionName((project.findProperty("vaultVersionName") ?: "1.0").toString())
+        // arm only: the vault ships ~30 tiny native libraries, x86 would double it
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+        resValue 'string', 'vault_app_name', vaultAppName
+        externalNativeBuild {
+            cmake {
+                arguments "-DVAULT_GEN=${vaultGen.absolutePath}", "-DANDROID_STL=none"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += file("${vaultGen}/assets")
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps["storeFile"])
+                storePassword keystoreProps["storePassword"]
+                keyAlias keystoreProps["keyAlias"]
+                keyPassword keystoreProps["keyPassword"]
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // extracted at install time, so dlopen() finds the share libraries
+            // inside libvaultcore.so without any path games
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+// pack.py must finish before assets are merged or native code is compiled
+tasks.named("preBuild").configure { dependsOn vaultPack }
+tasks.configureEach { t ->
+    if (t.name.contains("CMake")
+            || t.name.contains("externalNativeBuild")
+            || (t.name.startsWith("merge") && t.name.endsWith("Assets"))) {
+        t.dependsOn vaultPack
+    }
+}

@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+# one-shot signing material, generated in CI (never commit a keystore)
+keystore.properties
+vault-release.jks
+tools/__pycache__/
