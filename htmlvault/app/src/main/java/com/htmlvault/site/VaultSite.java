@@ -239,8 +239,9 @@ public final class VaultSite {
     }
 
     private WebResourceResponse notFound(String path) {
-        // NOTE: keep this free of "<!doctype"/"<title"/"<html" - tools/check_apk.py
-        // scans the DEX for exactly those markers to prove the site is encrypted.
+        // NOTE: this page text must never contain an opening document, head or
+        // title tag - tools/check_apk.py scans the DEX for exactly those markers
+        // to prove the packed site itself is nowhere in the clear.
         byte[] body = ("<meta charset=utf-8>"
                 + "<body style='background:#101014;color:#eee;font:16px/1.5 sans-serif;"
                 + "padding:24px'><h2>404</h2><p>Not inside the vault: " + escape(path)

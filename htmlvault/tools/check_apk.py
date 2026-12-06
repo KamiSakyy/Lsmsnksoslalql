@@ -64,7 +64,7 @@ def main() -> int:
             return 1
         for abi in abis:
             libs = sorted(n for n in names if n.startswith(f"lib/{abi}/"))
-            shares = [n for n in libs if re.fullmatch(r"lib/\w+/libvault_s\d+\.so", n)]
+            shares = [n for n in libs if re.fullmatch(r"lib/[^/]+/libvault_s\d+\.so", n)]
             if len(shares) != share_count:
                 print(f"FAIL: {abi} has {len(shares)} share libs, blob wants {share_count}")
                 return 1
