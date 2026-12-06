@@ -1,0 +1,180 @@
+# HTML Vault CI diagnostics - run 47654905872
+
+## audit (tools/check_apk.py)
+APK size: 260105 bytes (limit 5000000)
+77 entries
+site.c: 99576 bytes of blob, 32 key shares
+ABIs: arm64-v8a, armeabi-v7a
+  arm64-v8a: 33 libs (33 files)
+  armeabi-v7a: 33 libs (33 files)
+stored (uncompressed) entries: res/S5.png, resources.arsc
+APK audit passed
+audit exit code: 0
+
+## zip listing
+Archive:  htmlvault/app/build/outputs/apk/release/app-release.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       57  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
+       46  1981-01-01 01:01   META-INF/version-control-info.textproto
+    21112  1981-01-01 01:01   classes.dex
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s000.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s001.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s002.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s003.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s004.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s005.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s006.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s007.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s008.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s009.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s010.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s011.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s012.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s013.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s014.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s015.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s016.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s017.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s018.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s019.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s020.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s021.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s022.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s023.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s024.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s025.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s026.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s027.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s028.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s029.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s030.so
+     4144  1981-01-01 01:01   lib/arm64-v8a/libvault_s031.so
+    11696  1981-01-01 01:01   lib/arm64-v8a/libvaultcore.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s000.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s001.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s002.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s003.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s004.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s005.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s006.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s007.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s008.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s009.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s010.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s011.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s012.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s013.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s014.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s015.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s016.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s017.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s018.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s019.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s020.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s021.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s022.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s023.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s024.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s025.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s026.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s027.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s028.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s029.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s030.so
+     2960  1981-01-01 01:01   lib/armeabi-v7a/libvault_s031.so
+     8280  1981-01-01 01:01   lib/armeabi-v7a/libvaultcore.so
+   143192  1981-01-01 01:01   assets/site.c
+     2764  1981-01-01 01:01   AndroidManifest.xml
+    11239  1981-01-01 01:01   res/S5.png
+     1020  1981-01-01 01:01   res/gl.xml
+     1332  1981-01-01 01:01   resources.arsc
+     7702  1981-01-01 01:01   META-INF/CERT.SF
+     1256  1981-01-01 01:01   META-INF/CERT.RSA
+     7628  1981-01-01 01:01   META-INF/MANIFEST.MF
+---------                     -------
+   444652                     77 files
+
+## certificate
+Signer #1:
+
+Certificate #1:
+Owner: CN=HTML Vault, OU=vault, O=vault, C=DE
+Issuer: CN=HTML Vault, OU=vault, O=vault, C=DE
+Serial number: ded9e5385793847c
+Valid from: Sun Dec 06 13:26:16 UTC 2026 until: Thu Apr 23 13:26:16 UTC 2054
+Certificate fingerprints:
+	 SHA1: CD:03:23:11:58:95:C6:6A:AF:7F:E7:EE:48:64:B4:84:E1:DC:C1:C2
+	 SHA256: 76:0A:D7:D7:66:55:81:A7:DE:1E:FB:49:6B:F3:5D:E5:12:01:F2:E0:83:F3:D6:2B:8D:6D:BE:6F:F3:0E:5A:F9
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 44 CD 3C 81 BE 02 6E 32   2C 24 10 F1 B0 F2 B0 A1  D.<...n2,$......
+
+## pack report
+{
+  "appName": "HTML Vault",
+  "files": [
+    "index.html"
+  ],
+  "fileCount": 1,
+  "rawBytes": 510179,
+  "zipBytes": 99499,
+  "blobBytes": 99576,
+  "siteCBytes": 143192,
+  "shareCount": 32,
+  "iv": "57974e0a00315f0cf1f1a4e072bd82c3",
+  "keyFingerprint": "d74b484196fc625a"
+}
+## generated sources
+htmlvault/app/build/generated/vault
+htmlvault/app/build/generated/vault/assets
+htmlvault/app/build/generated/vault/assets/site.c
+htmlvault/app/build/generated/vault/report.json
+htmlvault/app/build/generated/vault/cpp
+htmlvault/app/build/generated/vault/cpp/vault_pepper.h
+htmlvault/app/build/generated/vault/cpp/shares
+htmlvault/app/build/generated/vault/cpp/shares/vault_s007.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s015.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s001.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s031.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s006.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s009.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s011.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s013.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s012.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s021.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s026.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s016.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s029.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s022.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s025.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s024.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s014.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s023.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s004.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s003.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s020.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s030.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s008.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s000.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s027.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s028.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s018.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s017.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s002.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s010.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s005.cpp
+htmlvault/app/build/generated/vault/cpp/shares/vault_s019.cpp
+
+## gradle outputs
+htmlvault/app/build/outputs/apk/release/app-release.apk
+htmlvault/app/build/outputs/apk/release/output-metadata.json
+htmlvault/app/build/outputs/logs/manifest-merger-release-report.txt
+htmlvault/app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
